@@ -48,6 +48,7 @@
   <section class="section section-tight" id="library" aria-labelledby="library-title">
     <div class="container">
       <h2 class="label pick-title" id="library-title"><span class="step">3</span>Pick an example to get your script</h2>
+      <p class="tip filter-note" id="filter-note" role="status" hidden></p>
       <div class="grid" id="cards"></div>
       <noscript><p class="notice">This page needs JavaScript to show the examples and scripts.</p></noscript>
     </div>
@@ -58,7 +59,7 @@
 <footer class="footer">
   <div class="container">
     <p>Made for Blotato partners. Not a partner yet? <a href="https://www.blotato.com/affiliate" target="_blank" rel="noopener noreferrer">Join free</a>.</p>
-    <p>This page stores nothing about you. If you paste your link, it's kept only in this browser.</p>
+    <p>This page stores nothing about you.</p>
   </div>
 </footer>
 
@@ -86,16 +87,6 @@
     </div>
 
     <div class="out" id="out" aria-live="polite"></div>
-
-    <div class="block linkbox">
-      <label class="block-title" for="link">Your affiliate link (optional)</label>
-      <div class="linkrow">
-        <input id="link" name="link" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="https://blotato.com/?ref=yourname" aria-describedby="link-hint link-msg">
-        <button class="btn btn-ghost" type="button" id="link-clear" hidden>Remove link</button>
-      </div>
-      <p class="msg" id="link-msg" role="status"></p>
-      <p class="tip" id="link-hint">Paste it and your script shows it, tagged so we can see which ideas bring customers. It stays in your browser and is never sent to us. Copy it from <a href="https://blotato.tolt.io" target="_blank" rel="noopener noreferrer">your partner dashboard</a>.</p>
-    </div>
   </div>
 </dialog>
 

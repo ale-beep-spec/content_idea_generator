@@ -1,6 +1,5 @@
 // Built by tools/build.py from content/library.json. Don't edit by hand.
 window.POST_IDEAS = {
- "campaign": "post-ideas",
  "audiences": [
   {
    "id": "creator",
@@ -85,8 +84,8 @@ window.POST_IDEAS = {
     "creator": {
      "hooks": [
       "Everybody's editing their videos with Claude, but nobody's showing you how. My last video took me [N] minutes.",
-      "Everybody's posting to every platform with Claude, but nobody's showing you how. It saves me [N] hours a week.",
-      "Everybody's automating their DMs with Claude, but nobody's showing you how. Now every comment gets my link in seconds."
+      "Everybody's posting everywhere with Claude, but nobody's showing you how. It saves me [N] hours a week.",
+      "Everybody's sending DMs with Claude, but nobody's showing you how. Now every comment gets my link in seconds."
      ],
      "short": [
       [
@@ -110,7 +109,7 @@ window.POST_IDEAS = {
      "hooks": [
       "Every agency is editing client videos with Claude, but nobody's showing you how. Our last video took [N] minutes.",
       "Every agency is posting for clients with Claude, but nobody's showing you how. It saves us [N] hours a week.",
-      "Everybody's automating client DMs with Claude, but nobody's showing you how. Now every comment gets the client's link in seconds."
+      "Everybody's sending client DMs with Claude, but nobody's showing you how. Now every comment gets the client's link in seconds."
      ],
      "short": [
       [
@@ -133,7 +132,7 @@ window.POST_IDEAS = {
     "builder": {
      "hooks": [
       "Everybody's building Claude agents that post for them, but nobody's showing you how. Mine saves me [N] hours a week.",
-      "Everybody's connecting Claude to Instagram, but nobody's showing you how. Now every comment gets my link in seconds.",
+      "Everybody's plugging Claude into Instagram, but nobody's showing you how. Now every comment gets my link in seconds.",
       "Everybody's editing their videos with Claude, but nobody's showing you how. My last video took me [N] minutes."
      ],
      "short": [
@@ -154,7 +153,8 @@ window.POST_IDEAS = {
       ]
      ]
     }
-   }
+   },
+   "views": 57000
   },
   {
    "id": "marketing",
@@ -344,6 +344,7 @@ window.POST_IDEAS = {
      ]
     }
    },
+   "views": 788000,
    "image": "img/blitz.jpg"
   },
   {
@@ -370,7 +371,7 @@ window.POST_IDEAS = {
     "creator": {
      "hooks": [
       "I'm going to show you how to automate social media posts with ChatGPT. It used to take me [N] hours per week.",
-      "This stuff used to take me hours per week, posting on multiple platforms. Now ChatGPT can do it for me automatically.",
+      "This stuff used to take me hours per week, posting on every app. Now ChatGPT can do it for me automatically.",
       "ChatGPT can't post to social media directly. I added 1 tool, and now it saves me [N] hours per week."
      ],
      "short": [
@@ -488,8 +489,9 @@ window.POST_IDEAS = {
    ],
    "titles": [
     "How to Automate Social Media Posts with ChatGPT",
-    "How I Automate My Social Media Posts with [Your AI]"
+    "How I Automate My Posts with [Your AI]"
    ],
+   "views": 28724,
    "image": "img/chatgpt.jpg"
   },
   {
@@ -539,7 +541,7 @@ window.POST_IDEAS = {
     },
     "agency": {
      "hooks": [
-      "Most businesses are stuck because they don't realize views don't equal sales.",
+      "Most brands are stuck because they don't know that views don't equal sales.",
       "Your client's post gets views and comments. Then there's no follow-up, and the sales are lost.",
       "Don't treat views as the finish line. 1 client Reel with [real views] views brought in [real result]."
      ],
@@ -633,9 +635,10 @@ window.POST_IDEAS = {
     ]
    ],
    "titles": [
-    "How I Got [Your Real Result] with a Simple Instagram DM Strategy",
-    "My Simple Instagram DM Strategy (Full Setup)"
+    "How I Got [Real Result] with Instagram DMs",
+    "The Instagram DM Strategy That Got Me [Real Result]"
    ],
+   "views": 35293,
    "image": "img/dm-strategy.jpg"
   },
   {
@@ -662,7 +665,7 @@ window.POST_IDEAS = {
     "creator": {
      "hooks": [
       "[N] days ago, I started this Instagram account with zero following. And now this account has hit [your real number] followers.",
-      "Not every single post will go viral, but this one did pretty well: [your real number] views.",
+      "Not every single post will go viral. But this one did pretty well: [your real number] views.",
       "I wanted to show you some realistic results. [N] days, [your real number] followers."
      ],
      "short": [
@@ -686,7 +689,7 @@ window.POST_IDEAS = {
     "agency": {
      "hooks": [
       "[N] days ago, we started this client's Instagram account with zero following. And now this account has hit [real number] followers.",
-      "Not every single post will go viral, but this one did pretty well: [real number] views.",
+      "Not every single post will go viral. But this one did pretty well: [real number] views.",
       "We wanted to show you some realistic results. [N] days, [real number] followers, shared with the client's OK."
      ],
      "short": [
@@ -710,7 +713,7 @@ window.POST_IDEAS = {
     "builder": {
      "hooks": [
       "[N] days ago, I started this Instagram account with zero following. And now this account has hit [your real number] followers.",
-      "[N] days, [your real number] followers. And you don't have to learn Blotato: you put your API key in your .env.",
+      "[N] days, [your real number] followers. And you don't have to learn Blotato. You paste in 1 key and you're done.",
       "We feed the analytics right back into the system. That's how this account went from zero to [your real number] followers."
      ],
      "short": [
@@ -771,14 +774,15 @@ window.POST_IDEAS = {
     ]
    ],
    "titles": [
-    "I Grew an Instagram Account From 0 in [N] Days (Real Results)",
+    "I Grew an Instagram From 0 (Real Results)",
     "[N] Days, [Real Number] Followers: My Real Results"
    ],
+   "views": 103009,
    "image": "img/faceless.jpg"
   },
   {
    "id": "new-ai",
-   "source": "I Gave GPT-6 Astra Control of My Social Media",
+   "source": "I Gave GPT-6 Astra Control of My Social Media (INSANE Results!)",
    "by": "Zubair Trabzada",
    "kind": "Long YouTube video",
    "formats": [
@@ -799,9 +803,9 @@ window.POST_IDEAS = {
    "scripts": {
     "creator": {
      "hooks": [
-      "I just automated my entire social media across every platform with [new AI].",
-      "I gave [new AI] control of my social media. Now it posts to all [N] platforms at once.",
-      "My posts now go out on [N] platforms at once. No code and no experience needed at all."
+      "I just automated my entire social media with [new AI]. Every app, all at once.",
+      "I gave [new AI] control of my social media. Now it posts to all [N] apps at once.",
+      "My posts now go out on [N] apps at once. No code and no experience needed at all."
      ],
      "short": [
       [
@@ -823,9 +827,9 @@ window.POST_IDEAS = {
     },
     "agency": {
      "hooks": [
-      "We just automated a client's entire social media across every platform with [new AI].",
-      "We gave [new AI] control of a client's social media. Now it posts to all [N] platforms at once.",
-      "A client's posts now go out on [N] platforms at once. No code and no experience needed at all."
+      "We just automated a client's entire social media with [new AI]. Every app, all at once.",
+      "We gave [new AI] control of a client's social media. Now it posts to all [N] apps at once.",
+      "A client's posts now go out on [N] apps at once. No code and no experience needed at all."
      ],
      "short": [
       [
@@ -847,9 +851,9 @@ window.POST_IDEAS = {
     },
     "builder": {
      "hooks": [
-      "I just automated my entire social media across every platform with [new AI].",
-      "You paste 1 MCP address from Blotato into [new AI]. Then it posts to all [N] platforms at once.",
-      "I gave [new AI] control of my social media. Now it posts to all [N] platforms at once."
+      "I just automated my entire social media with [new AI]. Every app, all at once.",
+      "You plug Blotato into [new AI] with 1 link. Then it posts to all [N] apps at once.",
+      "I gave [new AI] control of my social media. Now it posts to all [N] apps at once."
      ],
      "short": [
       [
@@ -910,13 +914,14 @@ window.POST_IDEAS = {
    ],
    "titles": [
     "I Gave [New AI] Control of My Social Media",
-    "I Automated My Social Media Across Every Platform With [New AI]"
+    "I Automated All My Social Media With [New AI]"
    ],
+   "views": 149583,
    "image": "img/new-ai.jpg"
   },
   {
    "id": "month",
-   "source": "30 days of content in 60 minutes",
+   "source": "How to Create 30 Days of Content in under 60 minutes Using AI",
    "by": "Albert Olgaard",
    "kind": "Long YouTube video",
    "formats": [
@@ -986,7 +991,7 @@ window.POST_IDEAS = {
     "builder": {
      "hooks": [
       "People are sleeping on this. This right here is my content calendar, and we have posts scheduled for the next [N] days.",
-      "I say: set up a comment automation. It's live in about 30 seconds. That used to take me hours every week.",
+      "I say: when someone comments, send them my link. It's live in 30 seconds. That used to take me hours every week.",
       "[N] days of posts, scheduled in [N] minutes. Start the timer. Let's go."
      ],
      "short": [
@@ -1052,13 +1057,14 @@ window.POST_IDEAS = {
    ],
    "titles": [
     "[N] Days of Content Scheduled in [N] Minutes",
-    "I Scheduled a Month of Reels in [N] Minutes. Start the Timer"
+    "A Month of Reels Scheduled in [N] Minutes"
    ],
+   "views": 14141,
    "image": "img/month.jpg"
   },
   {
    "id": "missing-piece",
-   "source": "Claude Code Creates My GTA 6 Shorts on Autopilot!",
+   "source": "Claude Code Creates My GTA 6 Shorts on Autopilot! (HeyGen + Blotato)",
    "by": "Dr Firas",
    "kind": "Long YouTube video",
    "formats": [
@@ -1127,9 +1133,9 @@ window.POST_IDEAS = {
     },
     "builder": {
      "hooks": [
-      "Everyone tells you [the automation] pays off. But in reality, no. With the missing piece, I went from [real before] to [real after].",
+      "Everyone tells you [method] pays off. But in reality, no. With the missing piece, I went from [real before] to [real after].",
       "This promise is incomplete. There's a piece missing. With it, I went from [real before] to [real after].",
-      "We paste the Blotato MCP address into Claude. Now 1 request sends my Short to YouTube, TikTok and Instagram."
+      "We plug Blotato into Claude with 1 link. Now 1 request sends my Short to YouTube, TikTok and Instagram."
      ],
      "short": [
       [
@@ -1185,7 +1191,7 @@ window.POST_IDEAS = {
     ]
    ],
    "titles": [
-    "Everyone Says [Method] Pays Off. Here's the Missing Piece",
+    "[Method] Doesn't Pay Off. Here's the Missing Piece",
     "What Nobody Tells You About [Method]"
    ],
    "image": "img/missing-piece.jpg"
@@ -1213,8 +1219,8 @@ window.POST_IDEAS = {
    "scripts": {
     "creator": {
      "hooks": [
-      "What if you could ask your agent to schedule a 30-day campaign tonight, and wake up tomorrow with it already running?",
-      "30 days of posts on [N] platforms, all scheduled automatically.",
+      "What if you could ask your agent to schedule 30 days of posts tonight? And wake up tomorrow with it already running?",
+      "30 days of posts on [N] apps, all scheduled for you.",
       "It's like Buffer or Hootsuite, but built for AI agents. I ask once, and 30 days of posts are scheduled."
      ],
      "short": [
@@ -1237,8 +1243,8 @@ window.POST_IDEAS = {
     },
     "agency": {
      "hooks": [
-      "What if you could ask your agent to schedule a client's 30-day campaign tonight, and wake up tomorrow with it already running?",
-      "A client's 30 days of posts on [N] platforms, all scheduled automatically.",
+      "What if you could ask your agent to schedule a client's 30 days of posts tonight? And wake up tomorrow with it already running?",
+      "A client's 30 days of posts on [N] apps, all scheduled for you.",
       "Say a brand is your client and needs a 30-day campaign. You ask your agent tonight, and it's scheduled by morning."
      ],
      "short": [
@@ -1261,9 +1267,9 @@ window.POST_IDEAS = {
     },
     "builder": {
      "hooks": [
-      "What if you could ask your agent to schedule a 30-day campaign tonight, and wake up tomorrow with it already running?",
-      "Blotato released its own MCP connector. Now your agent can schedule 30 days of posts from 1 request.",
-      "You connect your accounts once. After that, 1 request schedules 30 days of posts on [N] platforms."
+      "What if you could ask your agent to schedule 30 days of posts tonight? And wake up tomorrow with it already running?",
+      "Blotato now plugs right into your agent. So your agent can schedule 30 days of posts from 1 request.",
+      "You connect your accounts once. After that, 1 request schedules 30 days of posts on [N] apps."
      ],
      "short": [
       [
@@ -1331,9 +1337,10 @@ window.POST_IDEAS = {
     ]
    ],
    "titles": [
-    "I Asked My Agent to Schedule a 30-Day Campaign (New MCP)",
-    "[Your Agent] + Blotato: A 30-Day Campaign From 1 Prompt"
+    "I Asked My Agent for a 30-Day Campaign",
+    "My Agent Scheduled 30 Days of Posts"
    ],
+   "views": 20385,
    "image": "img/campaign.jpg"
   },
   {
@@ -1360,7 +1367,7 @@ window.POST_IDEAS = {
     "creator": {
      "hooks": [
       "This one Reel brought me [your real result]. Not from ads, not from a course launch. From the comments.",
-      "The thing that brought me [your real result] happens after you post, and almost nobody does it.",
+      "The thing that brought me [your real result] happens after you post. Almost nobody does it.",
       "Someone commented one word, and a message went out with a link. That's how 1 Reel brought me [your real result]."
      ],
      "short": [
@@ -1384,7 +1391,7 @@ window.POST_IDEAS = {
     "agency": {
      "hooks": [
       "This one Reel brought our client [real result]. Not from ads, not from a course launch. From the comments.",
-      "The thing that brought our client [real result] happens after you post, and almost no business does it.",
+      "The thing that brought our client [real result] happens after you post. Almost nobody does it.",
       "Someone commented one word, and a message went out with a link. That's how 1 Reel brought our client [real result]."
      ],
      "short": [
@@ -1409,7 +1416,7 @@ window.POST_IDEAS = {
      "hooks": [
       "I told Claude: when someone comments [your keyword], DM them the link. Now every comment gets it in seconds.",
       "I don't jump between dashboards anymore. I tell Claude what I want, and every comment gets my link in seconds.",
-      "The thing that brought me [your real result] happens after you post, and almost nobody does it."
+      "The thing that brought me [your real result] happens after you post. Almost nobody does it."
      ],
      "short": [
       [
@@ -1477,9 +1484,10 @@ window.POST_IDEAS = {
     ]
    ],
    "titles": [
-    "Comment to DM Automation With Claude and Blotato (Full Setup)",
-    "This 1 Reel Brought Me [Real Result]. Here's the Setup"
+    "This 1 Reel Brought Me [Real Result]",
+    "Comment to DM With Claude (Full Setup)"
    ],
+   "views": 16927,
    "image": "img/comment-dm.jpg"
   }
  ]

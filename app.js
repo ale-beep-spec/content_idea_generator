@@ -1,13 +1,12 @@
 /* Post ideas for Blotato partners.
    No server and no tracking. Everything shown comes from data.js, which is built and rule-checked
-   by tools/build.py. The partner's link is read, checked and kept in this browser only.
+   by tools/build.py. Nothing is stored and nothing is sent.
    Text is always added with textContent, never as HTML. */
 (function () {
   "use strict";
 
   var D = window.POST_IDEAS;
   var $ = function (id) { return document.getElementById(id); };
-  var STORE = "post-ideas-link";
   var NO_LINK = "[your link]";
 
   if (!D || !D.examples || !D.examples.length) {
@@ -19,7 +18,7 @@
   }
 
   var sheet = $("sheet");
-  var state = { ex: D.examples[0].id, aud: D.audiences[0].id, plat: D.platforms[0].id, link: "" };
+  var state = { ex: D.examples[0].id, aud: D.audiences[0].id, plat: D.platforms[0].id };
 
   function find(list, id) {
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
@@ -42,66 +41,6 @@
       else n.appendChild(document.createTextNode(part));
     });
     return n;
-  }
-
-  /* ---------- the partner's link ---------- */
-
-  /* Accepts only a Blotato link with a partner code, and rebuilds it clean.
-     Returns {link} or {error}. Nothing else from the pasted text is kept. */
-  function cleanLink(raw) {
-    var s = String(raw || "").trim();
-    if (!s) return { link: "" };
-    if (s.length > 300) return { error: true };
-    if (!/^https?:\/\//i.test(s)) s = "https://" + s;
-    var u;
-    try { u = new URL(s); } catch (e) { return { error: true }; }
-    var host = u.hostname.toLowerCase();
-    if (host !== "blotato.com" && host !== "www.blotato.com") return { error: true };
-    if (u.username || u.password || u.port) return { error: true };
-    var key = u.searchParams.has("ref") ? "ref" : (u.searchParams.has("via") ? "via" : "");
-    var code = key ? u.searchParams.get(key) : "";
-    if (!/^[A-Za-z0-9_-]{1,64}$/.test(code || "")) return { error: true };
-    var path = /^[A-Za-z0-9_\/-]{1,80}$/.test(u.pathname) ? u.pathname : "/";
-    return { link: "https://" + host + path + "?" + key + "=" + code };
-  }
-
-  function tagged() {
-    if (!state.link) return NO_LINK;
-    return state.link + "&utm_campaign=" + encodeURIComponent(D.campaign) +
-      "&utm_content=" + encodeURIComponent(state.ex + "-" + state.aud + "-" + state.plat);
-  }
-
-  function saveLink() {
-    try {
-      if (state.link) localStorage.setItem(STORE, state.link);
-      else localStorage.removeItem(STORE);
-    } catch (e) { /* private mode: the link just isn't remembered */ }
-  }
-
-  function loadLink() {
-    try {
-      var r = cleanLink(localStorage.getItem(STORE));
-      if (r.link) state.link = r.link;
-    } catch (e) { /* nothing saved */ }
-  }
-
-  function readLinkField() {
-    var input = $("link"), msg = $("link-msg");
-    var r = cleanLink(input.value);
-    msg.className = "msg";
-    if (r.error) {
-      state.link = "";
-      msg.classList.add("bad");
-      msg.textContent = "That doesn't look like a Blotato partner link. It looks like https://blotato.com/?ref=yourname";
-      input.setAttribute("aria-invalid", "true");
-    } else {
-      state.link = r.link;
-      input.removeAttribute("aria-invalid");
-      if (r.link) { msg.classList.add("ok"); msg.textContent = "Link added. Your script now shows it."; }
-      else msg.textContent = "";
-    }
-    $("link-clear").hidden = !input.value;
-    saveLink();
   }
 
   /* ---------- copy buttons ---------- */
@@ -172,6 +111,25 @@
     return a;
   }
 
+  function views(n) {
+    if (n >= 1e6) return (Math.floor(n / 1e5) / 10) + "M";
+    if (n >= 1e3) return Math.floor(n / 1e3) + "K";
+    return String(n);
+  }
+
+  /* Show only the examples that have a script for the chosen platform. */
+  function filterCards() {
+    var plat = find(D.platforms, state.plat), hidden = 0;
+    D.examples.forEach(function (ex) {
+      var off = !supports(ex, plat);
+      $("card-" + ex.id).hidden = off;
+      if (off) hidden++;
+    });
+    var note = $("filter-note");
+    note.hidden = !hidden;
+    note.textContent = hidden ? "Showing the " + (D.examples.length - hidden) + " examples with a script for: " + plat.label + ". Pick another platform to see all " + D.examples.length + "." : "";
+  }
+
   function renderCards() {
     var wrap = $("cards");
     wrap.textContent = "";
@@ -182,6 +140,7 @@
       var body = el("div", "card-body");
       var top = el("div", "card-top");
       top.appendChild(el("span", "card-num", (i < 9 ? "0" : "") + (i + 1)));
+      if (ex.views) top.appendChild(el("span", "card-views", views(ex.views) + " views"));
       top.appendChild(el("span", "label", ex.kind));
       body.appendChild(top);
       body.appendChild(el("h3", null, ex.source));
@@ -230,12 +189,13 @@
       for (var i = 0; i < inputs.length; i++) inputs[i].checked = inputs[i].value === state[g.key];
     });
     $("aud-who").textContent = find(D.audiences, state.aud).who;
+    filterCards();
   }
 
   /* ---------- the script ---------- */
 
   function fill(text, ex) {
-    return String(text).split("{WORD}").join(ex.word).split("{LINK}").join(tagged());
+    return String(text).split("{WORD}").join(ex.word).split("{LINK}").join(NO_LINK);
   }
 
   function supports(ex, plat) { return ex.formats.indexOf(plat.format) !== -1; }
@@ -251,9 +211,13 @@
       state.plat = plat.id;
       moved = true;
     }
-    /* grey out the platforms this example has no script for */
+    /* hide the platforms this example has no script for */
     var inputs = document.getElementsByName("plat2");
-    for (var j = 0; j < inputs.length; j++) inputs[j].disabled = !supports(ex, find(D.platforms, inputs[j].value));
+    for (var j = 0; j < inputs.length; j++) {
+      var off = !supports(ex, find(D.platforms, inputs[j].value));
+      inputs[j].disabled = off;
+      inputs[j].parentNode.hidden = off;  /* hide it: a crossed-out choice only raises questions */
+    }
     syncPills();
 
     var s = ex.scripts[aud.id];
@@ -267,7 +231,7 @@
     head.appendChild(el("p", null, "The original's own lines, with [blanks] for your real numbers. Change anything that doesn't sound like you."));
     head.appendChild(copyButton(function () { return all.join("\n"); }, "Copy the whole script"));
     out.appendChild(head);
-    if (moved) out.appendChild(el("p", "notice", "The original is a Reel, so this one has a short script only."));
+    if (moved) out.appendChild(el("p", "notice", "The original is a Reel, so this example has a short script, not a long YouTube outline."));
 
     /* the original's own opening, to compare with */
     var ob = el("div", "block");
@@ -332,7 +296,6 @@
     var kb = block(plat.link_label, linkText);
     kb.appendChild(rich("p", "plain mono", linkText));
     kb.appendChild(el("p", "tip", fill(plat.tip, ex)));
-    if (!state.link) kb.appendChild(el("p", "tip", "Add your affiliate link below and it appears here, already tagged."));
     out.appendChild(kb);
     all.push("", plat.link_label.toUpperCase(), linkText);
   }
@@ -355,7 +318,7 @@
     if (sheet.close) sheet.close(); else sheet.removeAttribute("open");
   }
 
-  /* ---------- the address bar: #/example/audience/platform (never the link) ---------- */
+  /* ---------- the address bar: #/example/audience/platform ---------- */
 
   function readHash() {
     var parts = location.hash.replace(/^#\/?/, "").split("/");
@@ -377,24 +340,11 @@
 
   /* ---------- start ---------- */
 
-  loadLink();
   var fromHash = readHash();
 
   renderCards();
   GROUPS.forEach(buildPills);
   syncPills();
-
-  if (state.link) {
-    $("link").value = state.link;
-    $("link-clear").hidden = false;
-  }
-  $("link").addEventListener("input", function () { readLinkField(); renderScript(); });
-  $("link-clear").addEventListener("click", function () {
-    $("link").value = "";
-    readLinkField();
-    renderScript();
-    $("link").focus();
-  });
 
   $("sheet-close").addEventListener("click", closeSheet);
   sheet.addEventListener("click", function (e) { if (e.target === sheet) closeSheet(); });  /* a click outside the panel */
