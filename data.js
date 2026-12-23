@@ -269,11 +269,11 @@ window.POST_IDEAS = {
     "It offers a free guide for 1 comment, sent by DM."
    ],
    "word": "BLITZ",
-   "caption": "I got [your real number] views in [N] days using Claude and Blotato. No big team, no ad budget, 2 subscriptions total.",
+   "caption": "I got [your real number] views in [N] days using Claude and Blotato. No big team, no ad budget, [N] subscriptions total.",
    "scripts": {
     "creator": {
      "hooks": [
-      "I got [your real number] views in [N] days using Claude and Blotato. No big team, no ad budget, 2 subscriptions total.",
+      "I got [your real number] views in [N] days using Claude and Blotato. No big team, no ad budget, [N] subscriptions total.",
       "Claude killed my social media. [Your real number] views in [N] days.",
       "Sabrina Ramonov got 41.9 million views in 30 days using Claude and Blotato. No big team, no ad budget, 2 subscriptions total."
      ],
@@ -290,7 +290,7 @@ window.POST_IDEAS = {
       ],
       [
        "10 to 22",
-       "Your 2 subscriptions on screen: Claude and Blotato",
+       "Your subscriptions on screen: Claude and Blotato",
        "It cost me basically nothing, just my Claude subscription and a Blotato subscription."
       ]
      ]
@@ -321,9 +321,9 @@ window.POST_IDEAS = {
     },
     "builder": {
      "hooks": [
-      "I got [your real number] views in [N] days using Claude and Blotato. No big team, no ad budget, 2 subscriptions total.",
+      "I got [your real number] views in [N] days using Claude and Blotato. No big team, no ad budget, [N] subscriptions total.",
       "Claude killed my social media. [Your real number] views in [N] days.",
-      "[Your real number] views in [N] days. Everyone thinks this takes a big team. It took me 2 subscriptions."
+      "[Your real number] views in [N] days. Everyone thinks this takes a big team. It took me [N] subscriptions."
      ],
      "short": [
       [
@@ -1361,7 +1361,7 @@ window.POST_IDEAS = {
     "He tests the automation for real, from a second account, on screen.",
     "He states the limits plainly: Instagram and Facebook only, and never send spam."
    ],
-   "word": "SETUP",
+   "word": "LINK",
    "caption": "The thing that matters happens after you post, and almost nobody does it. Someone comments one word, and a message goes out with a link. I set it up with Claude and Blotato.",
    "scripts": {
     "creator": {

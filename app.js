@@ -119,13 +119,15 @@
 
   /* Show only the examples that have a script for the chosen platform. */
   function filterCards() {
-    var plat = find(D.platforms, state.plat), hidden = 0;
+    var plat = find(D.platforms, state.plat), hidden = 0, n = 0;
     D.examples.forEach(function (ex) {
-      var off = !supports(ex, plat);
-      $("card-" + ex.id).hidden = off;
+      var off = !supports(ex, plat), card = $("card-" + ex.id);
+      card.hidden = off;
       if (off) hidden++;
+      else { n++; card.querySelector(".card-num").textContent = (n < 10 ? "0" : "") + n; }
     });
     var note = $("filter-note");
+    if (!note) return;
     note.hidden = !hidden;
     note.textContent = hidden ? "Showing the " + (D.examples.length - hidden) + " examples with a script for: " + plat.label + ". Pick another platform to see all " + D.examples.length + "." : "";
   }
@@ -302,16 +304,20 @@
 
   /* ---------- opening and closing the script ---------- */
 
-  function openSheet(id) {
+  var pushed = false;           /* opening the script added a step to the browser's history */
+  var closingFromBack = false;  /* the Back button is closing the script: the address is already right */
+
+  function openSheet(id, fromAddress) {
     state.ex = id;
     D.examples.forEach(function (ex) { $("card-" + ex.id).classList.toggle("is-picked", ex.id === id); });
     syncPills();
     renderScript();
-    if (!sheet.open) {
+    var wasOpen = sheet.open;
+    if (!wasOpen) {
       if (sheet.showModal) sheet.showModal(); else sheet.setAttribute("open", "");
     }
     sheet.scrollTop = 0;
-    writeHash();
+    writeHash(!wasOpen && !fromAddress);
   }
 
   function closeSheet() {
@@ -328,9 +334,17 @@
     return true;
   }
 
-  function writeHash() {
+  function writeHash(push) {
     var h = "#/" + state.ex + "/" + state.aud + "/" + state.plat;
-    if (location.hash !== h) history.replaceState(null, "", h);
+    if (location.hash === h) return;
+    if (push) { history.pushState({ sheet: 1 }, "", h); pushed = true; }
+    else history.replaceState(history.state, "", h);
+  }
+
+  /* The address changed: the Back or Forward button, or a link to one script. */
+  function route() {
+    if (readHash()) openSheet(state.ex, true);
+    else if (sheet.open) { closingFromBack = true; pushed = false; closeSheet(); }
   }
 
   function update() {
@@ -342,9 +356,18 @@
 
   /* Closing comes first, so the panel can always be closed even if something below fails. */
   $("sheet-close").addEventListener("click", closeSheet);
-  sheet.addEventListener("click", function (e) { if (e.target === sheet) closeSheet(); });  /* a click outside the panel */
+  /* A click outside the panel closes it. Only if the press also started outside:
+     dragging to select text and letting go outside must not close the script. */
+  var downOutside = false;
+  sheet.addEventListener("mousedown", function (e) { downOutside = e.target === sheet; });
+  sheet.addEventListener("click", function (e) {
+    if (e.target === sheet && downOutside) closeSheet();
+    downOutside = false;
+  });
   sheet.addEventListener("close", function () {
-    history.replaceState(null, "", location.pathname + location.search);
+    if (closingFromBack) { closingFromBack = false; return; }
+    if (pushed) { pushed = false; history.back(); }   /* take back the step that opening added */
+    else history.replaceState(null, "", location.pathname + location.search);
   });
 
   var fromHash = readHash();
@@ -352,9 +375,8 @@
   renderCards();
   GROUPS.forEach(buildPills);
   syncPills();
-  window.addEventListener("hashchange", function () {
-    if (readHash()) openSheet(state.ex);
-  });
+  window.addEventListener("popstate", route);
+  window.addEventListener("hashchange", route);
 
-  if (fromHash) openSheet(state.ex);
+  if (fromHash) openSheet(state.ex, true);
 })();
