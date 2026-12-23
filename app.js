@@ -340,17 +340,18 @@
 
   /* ---------- start ---------- */
 
-  var fromHash = readHash();
-
-  renderCards();
-  GROUPS.forEach(buildPills);
-  syncPills();
-
+  /* Closing comes first, so the panel can always be closed even if something below fails. */
   $("sheet-close").addEventListener("click", closeSheet);
   sheet.addEventListener("click", function (e) { if (e.target === sheet) closeSheet(); });  /* a click outside the panel */
   sheet.addEventListener("close", function () {
     history.replaceState(null, "", location.pathname + location.search);
   });
+
+  var fromHash = readHash();
+
+  renderCards();
+  GROUPS.forEach(buildPills);
+  syncPills();
   window.addEventListener("hashchange", function () {
     if (readHash()) openSheet(state.ex);
   });
