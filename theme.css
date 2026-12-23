@@ -1,0 +1,57 @@
+/* THE LOOK. Colours, fonts and shapes only.
+   A stand-in that follows blotato.com (read 22 Dec 2026).
+   To restyle with the Blotato Design System, change this file. app.css only uses the names below. */
+
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/geist-mono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* page */
+  --bg: #0a0617;
+  --bg-2: #110a24;
+  --surface: rgba(28, 22, 56, .6);
+  --surface-2: rgba(40, 30, 75, .7);
+  --border: rgba(236, 72, 153, .16);
+  --border-2: rgba(236, 72, 153, .34);
+
+  /* text */
+  --fg: #fbf7ff;
+  --fg-2: #c0b4dc;
+  --fg-3: #9c92bf;
+
+  /* accents */
+  --accent: #ff2d92;
+  --accent-2: #ff5cb0;
+  --accent-violet: #b13bff;
+  --accent-yellow: #ffd60a;
+  --btn-from: #e0178c;
+  --btn-to: #9b30e8;
+  --blank-bg: rgba(255, 214, 10, .14);
+  --blank-fg: #ffe45c;
+  --ok: #5fe3a1;
+  --bad: #ff8a8a;
+
+  /* type */
+  --ff-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ff-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* shape */
+  --radius-s: 8px;
+  --radius: 12px;
+  --radius-l: 18px;
+  --radius-pill: 999px;
+  --container: 1200px;
+  --glow: 0 0 24px -4px var(--accent), 0 12px 40px -8px var(--accent-violet);
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Post ideas for Blotato partners</title>
+<meta name="description" content="Say who you are and where you post, pick a post that worked, and get a script to film in your own words, with your Blotato affiliate link.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top">BLOTATO <b>PARTNERS</b></a>
+    <a class="btn btn-ghost btn-sm" href="https://blotato.tolt.io" target="_blank" rel="noopener noreferrer">Get your link</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="glow glow-b" aria-hidden="true"></div>
+    <div class="container">
+      <span class="eyebrow">Post ideas for partners</span>
+      <h1>Pick a post that worked. <em>Get a script for yours.</em></h1>
+      <p class="hero-sub">Say who you are and where you post. Then pick an example, and your script opens straight away.</p>
+
+      <div class="setup">
+        <fieldset>
+          <legend class="label"><span class="step">1</span>Who are you?</legend>
+          <div class="pills" id="aud-pills"></div>
+          <p class="who" id="aud-who"></p>
+        </fieldset>
+        <fieldset>
+          <legend class="label"><span class="step">2</span>Where will you post?</legend>
+          <div class="pills" id="plat-pills"></div>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight" id="library" aria-labelledby="library-title">
+    <div class="container">
+      <h2 class="label pick-title" id="library-title"><span class="step">3</span>Pick an example to get your script</h2>
+      <div class="grid" id="cards"></div>
+      <noscript><p class="notice">This page needs JavaScript to show the examples and scripts.</p></noscript>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>Made for Blotato partners. Not a partner yet? <a href="https://www.blotato.com/affiliate" target="_blank" rel="noopener noreferrer">Join free</a>.</p>
+    <p>This page stores nothing about you. If you paste your link, it's kept only in this browser.</p>
+  </div>
+</footer>
+
+<!-- The script opens here, over the page. -->
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-inner">
+    <header class="sheet-head">
+      <div>
+        <p class="label">Your script</p>
+        <h2 id="sheet-title"></h2>
+        <p class="sheet-src" id="sheet-src"></p>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button" id="sheet-close">Close</button>
+    </header>
+
+    <div class="sheet-pick">
+      <fieldset>
+        <legend class="sr">Who are you?</legend>
+        <div class="pills pills-s" id="aud-pills-2"></div>
+      </fieldset>
+      <fieldset>
+        <legend class="sr">Where will you post?</legend>
+        <div class="pills pills-s" id="plat-pills-2"></div>
+      </fieldset>
+    </div>
+
+    <div class="out" id="out" aria-live="polite"></div>
+
+    <div class="block linkbox">
+      <label class="block-title" for="link">Your affiliate link (optional)</label>
+      <div class="linkrow">
+        <input id="link" name="link" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="https://blotato.com/?ref=yourname" aria-describedby="link-hint link-msg">
+        <button class="btn btn-ghost" type="button" id="link-clear" hidden>Remove link</button>
+      </div>
+      <p class="msg" id="link-msg" role="status"></p>
+      <p class="tip" id="link-hint">Paste it and your script shows it, tagged so we can see which ideas bring customers. It stays in your browser and is never sent to us. Copy it from <a href="https://blotato.tolt.io" target="_blank" rel="noopener noreferrer">your partner dashboard</a>.</p>
+    </div>
+  </div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
